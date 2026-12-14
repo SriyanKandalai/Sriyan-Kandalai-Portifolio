@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sriyan Kandalai — Portfolio</title>
+  <title>Sriyan Kandalai — Photography &amp; Portfolio</title>
+  <meta name="description" content="Sriyan Kandalai — sophomore, photographer and neuroscience enthusiast based in McKinney, Texas.">
+  <meta name="theme-color" content="#2c5d8f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c5d8f'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' fill='white' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +22,14 @@
       --ink: #0f1c2d;
       --body: #2c3a4a;
       --muted: #5a6878;
-      --line: rgba(255, 255, 255, 0.3);
-      --line-strong: rgba(255, 255, 255, 0.5);
       --glass: rgba(255, 255, 255, 0.4);
       --glass-strong: rgba(255, 255, 255, 0.62);
       --glass-border: rgba(255, 255, 255, 0.55);
-      --max: 1080px;
+      --dark: #0c1624;
+      --dark-text: #c3d1e2;
+      --max: 1140px;
+      --header-h: 64px;
+      --row-h: 330px;            /* gallery row height on large screens */
       --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
     }
 
@@ -36,8 +42,18 @@
       line-height: 1.6;
       font-size: 15.5px;
       -webkit-font-smoothing: antialiased;
+      background-color: #c8d9eb;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-      /* Rich blue gradient backdrop */
+    /* Blue gradient backdrop on a fixed layer (works on iPhone too) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background-color: #c8d9eb;
       background-image:
         radial-gradient(ellipse 90% 60% at 0% 0%, rgba(44, 93, 143, 0.55) 0%, transparent 60%),
@@ -46,15 +62,46 @@
         radial-gradient(ellipse 95% 70% at 15% 85%, rgba(26, 61, 99, 0.45) 0%, transparent 60%),
         radial-gradient(ellipse 80% 80% at 80% 100%, rgba(134, 171, 209, 0.55) 0%, transparent 55%),
         radial-gradient(ellipse 60% 80% at 50% 50%, rgba(91, 137, 184, 0.35) 0%, transparent 70%);
-      background-attachment: fixed;
-      min-height: 100vh;
     }
 
     a { color: var(--blue); }
+    img { max-width: 100%; }
+    button { font: inherit; }
 
-    /* Header */
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .band-dark :focus-visible { outline-color: #9cc2ea; }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      background: var(--blue-deep);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---------- Header ---------- */
     header {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.3);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.4);
@@ -62,13 +109,29 @@
       top: 0;
       z-index: 50;
     }
+    header, .nav-name, .nav-links a, .menu-btn {
+      transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+    /* Header switches to dark while it sits over the photography section */
+    header.over-dark {
+      background: rgba(12, 22, 36, 0.78);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    header.over-dark .nav-name { color: #fff; }
+    header.over-dark .nav-links a { color: rgba(220, 230, 242, 0.75); }
+    header.over-dark .nav-links a:hover,
+    header.over-dark .nav-links a.active { color: #fff; }
+    header.over-dark .nav-links a::after { background: #fff; }
+    header.over-dark .menu-btn { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); color: #fff; }
     .nav {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 18px 28px;
+      padding: 0 28px;
+      height: var(--header-h);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
     }
     .nav-name {
       font-family: "Source Serif 4", serif;
@@ -76,12 +139,9 @@
       font-size: 1rem;
       color: var(--ink);
       letter-spacing: -0.2px;
+      text-decoration: none;
     }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      font-size: 0.85rem;
-    }
+    .nav-links { display: flex; gap: 28px; font-size: 0.85rem; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
@@ -96,40 +156,64 @@
       background: var(--blue);
       transition: width 0.3s var(--ease);
     }
-    .nav-links a:hover { color: var(--blue); }
-    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
-    .container {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 80px 28px;
-      position: relative;
+    .menu-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--blue-deep);
+      font: 500 0.8rem "Inter", sans-serif;
+      cursor: pointer;
     }
+    .menu-icon { width: 14px; height: 10px; position: relative; display: inline-block; }
+    .menu-icon::before, .menu-icon::after, .menu-icon span {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.3s var(--ease), opacity 0.2s;
+    }
+    .menu-icon::before { top: 0; }
+    .menu-icon span { top: 4.25px; }
+    .menu-icon::after { bottom: 0; }
+    .menu-btn[aria-expanded="true"] .menu-icon::before { transform: translateY(4.25px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .menu-icon::after { transform: translateY(-4.25px) rotate(-45deg); }
+    .menu-btn[aria-expanded="true"] .menu-icon span { opacity: 0; }
 
-    /* HERO */
+    section[id] { scroll-margin-top: var(--header-h); }
+
+    /* ---------- Hero ---------- */
+    .hero-band { padding: 72px 0 84px; }
     .hero {
       display: grid;
       grid-template-columns: 220px 1fr;
       gap: 56px;
       align-items: center;
-      margin-bottom: 100px;
     }
     .portrait {
+      display: block;
+      width: 100%;
+      padding: 0;
+      cursor: zoom-in;
       border-radius: 16px;
       overflow: hidden;
       border: 4px solid rgba(255, 255, 255, 0.7);
-      box-shadow:
-        0 30px 60px -20px rgba(26, 61, 99, 0.25),
-        0 0 0 1px rgba(64, 124, 176, 0.08);
+      background: var(--glass);
+      box-shadow: 0 30px 60px -20px rgba(26, 61, 99, 0.25), 0 0 0 1px rgba(64, 124, 176, 0.08);
     }
-    .portrait img {
-      width: 100%;
-      display: block;
-      transition: transform 0.7s var(--ease);
-    }
+    .portrait img { width: 100%; display: block; transition: transform 0.7s var(--ease); }
     .portrait:hover img { transform: scale(1.03); }
 
-    .hero-eyebrow {
+    .eyebrow {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 2.5px;
@@ -140,11 +224,11 @@
       align-items: center;
       gap: 12px;
     }
-    .hero-eyebrow::before {
+    .eyebrow::before {
       content: "";
       width: 28px;
       height: 1px;
-      background: var(--blue-deep);
+      background: currentColor;
       opacity: 0.5;
     }
 
@@ -157,7 +241,6 @@
       color: var(--ink);
       margin-bottom: 20px;
     }
-
     .hero-tagline {
       color: var(--body);
       font-size: 1.05rem;
@@ -165,7 +248,6 @@
       line-height: 1.7;
       margin-bottom: 28px;
     }
-
     .hero-meta {
       display: flex;
       gap: 32px;
@@ -187,11 +269,20 @@
       font-size: 0.95rem;
       font-weight: 500;
     }
-
-    /* Section structure */
-    section.content-section {
-      margin-bottom: 80px;
+    .status-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #2f9e6a;
+      box-shadow: 0 0 0 3px rgba(47, 158, 106, 0.18);
+      margin-right: 7px;
+      vertical-align: 1px;
     }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+    /* ---------- Sections ---------- */
+    .band { padding: 84px 0; }
+    .band:not(.band-dark) + .band:not(.band-dark) { padding-top: 0; }
 
     .section-head {
       display: flex;
@@ -213,20 +304,195 @@
       font-size: 1.6rem;
       color: var(--ink);
       letter-spacing: -0.4px;
-      flex: 1;
     }
-    .section-head .section-line {
+    .section-line {
       flex: 1;
       height: 1px;
+      align-self: center;
       background: linear-gradient(90deg, rgba(255, 255, 255, 0.6), transparent);
     }
+    .section-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: -14px 0 28px;
+    }
 
-    /* Glass cards */
-    .grid-2 {
+    /* ---------- Photography (dark band) ---------- */
+    .band-dark {
+      background:
+        radial-gradient(ellipse 70% 50% at 10% 0%, rgba(44, 93, 143, 0.35), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(44, 93, 143, 0.25), transparent 60%),
+        var(--dark);
+      color: var(--dark-text);
+      padding: 96px 0 100px;
+    }
+    .band-dark .section-num { color: var(--blue-mist); }
+    .band-dark .section-head h2 { color: #fff; font-size: 2rem; }
+    .band-dark .section-line { background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent); }
+    .band-dark .section-hint { color: rgba(195, 209, 226, 0.7); }
+
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+    .feature-photo {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      justify-self: center;
+      padding: 0;
+      border: 0;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+    }
+    .feature-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.8s var(--ease), opacity 0.3s;
+    }
+    .feature-photo:hover img { transform: scale(1.02); }
+
+    .feature-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--blue-mist);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .feature-title {
+      font-family: "Source Serif 4", serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .award-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50px;
+      padding: 6px 14px;
+      margin-bottom: 24px;
+    }
+    .photo-statement {
+      font-family: "Source Serif 4", serif;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: #e6eef8;
+      letter-spacing: -0.3px;
+      max-width: 40ch;
+    }
+    .photo-meta {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 26px 0 28px;
     }
+    .photo-meta .small {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--blue-mist);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .photo-meta .big { font-family: "Source Serif 4", serif; font-size: 1rem; color: #fff; }
+
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .gallery-head h3 {
+      font-family: "Source Serif 4", serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+    .gallery-head span { font-size: 0.82rem; color: rgba(195, 209, 226, 0.7); }
+
+    /* Justified gallery: every photo shown whole (no cropping), rows line up */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px 18px;
+    }
+    .gallery::after { content: ""; flex-grow: 999999; }
+    .gallery.justified::after { display: none; }
+    .gallery.justified .g-item { flex: 0 0 auto; }
+    .g-item {
+      --r: 1.5;
+      flex-grow: var(--r);
+      flex-basis: calc(var(--r) * var(--row-h));
+      margin: 0;
+      min-width: 0;
+    }
+    .g-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--r);
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #050a12;
+      cursor: zoom-in;
+      box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+    }
+    .g-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease), filter 0.4s;
+    }
+    .g-photo:hover img { transform: scale(1.025); }
+    .g-item figcaption {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: "Source Serif 4", serif;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .g-item figcaption .num {
+      font-family: "Inter", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: rgba(195, 209, 226, 0.55);
+      align-self: center;
+    }
+
+    .gallery-foot {
+      display: flex;
+      justify-content: center;
+      margin-top: 48px;
+    }
+
+    /* ---------- Glass cards ---------- */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
     .glass-card {
       position: relative;
@@ -236,17 +502,15 @@
       border: 1px solid var(--glass-border);
       border-radius: 18px;
       padding: 28px 30px;
-      transition: transform 0.5s var(--ease),
-                  box-shadow 0.5s var(--ease),
-                  background 0.4s var(--ease),
-                  border-color 0.4s var(--ease);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.4s var(--ease), border-color 0.4s var(--ease);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .glass-card::before {
       content: "";
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      inset: 0;
       background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%);
       pointer-events: none;
       opacity: 0.6;
@@ -256,12 +520,9 @@
       transform: translateY(-4px);
       background: var(--glass-strong);
       border-color: rgba(64, 124, 176, 0.35);
-      box-shadow:
-        0 30px 60px -20px rgba(26, 61, 99, 0.18),
-        0 0 0 1px rgba(64, 124, 176, 0.06);
+      box-shadow: 0 30px 60px -20px rgba(26, 61, 99, 0.18), 0 0 0 1px rgba(64, 124, 176, 0.06);
     }
     .glass-card:hover::before { opacity: 1; }
-
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -285,19 +546,89 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(10px);
       padding: 4px 11px;
       border-radius: 50px;
       border: 1px solid rgba(255, 255, 255, 0.6);
       flex-shrink: 0;
     }
-    .glass-card p {
-      color: var(--body);
-      font-size: 0.93rem;
-      line-height: 1.65;
+    .glass-card p { color: var(--body); font-size: 0.93rem; line-height: 1.65; }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 20px;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Buttons */
+    /* ---------- Certificates ---------- */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .cert-card { padding: 0; }
+    .cert-thumb {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--glass-border);
+      aspect-ratio: 1.3;
+      background: #fff;
+      cursor: zoom-in;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .cert-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+    .cert-thumb:hover img { transform: scale(1.03); }
+    .cert-thumb .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #fff;
+      background: rgba(15, 28, 45, 0.7);
+      padding: 4px 10px;
+      border-radius: 50px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .cert-thumb:hover .zoom-hint, .cert-thumb:focus-visible .zoom-hint { opacity: 1; }
+    .cert-placeholder {
+      aspect-ratio: 1.3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--glass-border);
+      background: linear-gradient(135deg, rgba(44, 93, 143, 0.16), rgba(255, 255, 255, 0.35));
+      color: var(--blue-deep);
+      text-align: center;
+      padding: 20px;
+    }
+    .cert-placeholder .mark {
+      font-family: "Source Serif 4", serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .cert-placeholder .org { font-size: 0.8rem; opacity: 0.8; }
+    .cert-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .cert-issuer { font-size: 0.82rem; color: var(--muted); margin: -6px 0 10px; }
+
+    /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -307,8 +638,11 @@
       color: #fff !important;
       text-decoration: none;
       border-radius: 50px;
+      font-family: inherit;
       font-size: 0.85rem;
       font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
       transition: all 0.3s var(--ease);
       border: 1px solid var(--blue);
     }
@@ -320,139 +654,42 @@
     }
     .btn.secondary {
       background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(14px) saturate(180%);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
       color: var(--blue-deep) !important;
       border: 1px solid rgba(255, 255, 255, 0.65);
     }
     .btn.secondary:hover {
       background: rgba(255, 255, 255, 0.7);
       border-color: rgba(255, 255, 255, 0.9);
-      transform: translateY(-2px);
       box-shadow: 0 14px 30px -10px rgba(15, 28, 45, 0.25);
     }
+    .btn.on-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff !important;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn.on-dark:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); box-shadow: none; }
+    .btn.small { padding: 8px 16px; font-size: 0.8rem; }
+    .text-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: 500 0.85rem "Inter", sans-serif;
+      color: var(--blue);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .text-link:hover { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Certificate area */
-    .cert-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 24px 0 22px;
-    }
-    .pdf-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      display: block;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      box-shadow: 0 20px 50px -20px rgba(15, 28, 45, 0.3);
-    }
-
-    /* Photography */
-    .photo-feature {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 36px;
-      align-items: start;
-      margin-bottom: 24px;
-    }
-    .featured-photo {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 4px solid rgba(255, 255, 255, 0.7);
-      cursor: zoom-in;
-      box-shadow:
-        0 30px 60px -20px rgba(26, 61, 99, 0.25),
-        0 0 0 1px rgba(64, 124, 176, 0.08);
-    }
-    .featured-photo img {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.7s var(--ease);
-    }
-    .featured-photo:hover img { transform: scale(1.05); }
-
-    .photo-statement {
-      font-family: "Source Serif 4", serif;
-      font-size: 1.35rem;
-      line-height: 1.45;
-      color: var(--ink);
-      font-weight: 400;
-      margin-bottom: 20px;
-      letter-spacing: -0.4px;
-    }
-    .photo-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      padding: 20px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-      margin: 22px 0 24px;
-    }
-    .photo-meta div .small {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--blue-deep);
-      margin-bottom: 4px;
-      font-weight: 500;
-    }
-    .photo-meta div .big {
-      font-family: "Source Serif 4", serif;
-      font-size: 0.98rem;
-      color: var(--ink);
-    }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .photo {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.55);
-      cursor: zoom-in;
-      background: var(--glass);
-      box-shadow: 0 10px 30px -15px rgba(15, 28, 45, 0.3);
-      transition: transform 0.5s var(--ease), border-color 0.4s var(--ease), box-shadow 0.5s var(--ease);
-    }
-    .photo:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 20px 40px -15px rgba(15, 28, 45, 0.4);
-    }
-    .photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.7s var(--ease);
-    }
-    .photo:hover img { transform: scale(1.08); }
-
-    /* Contact */
+    /* ---------- Contact ---------- */
     .contact-card {
       padding: 56px 48px;
       text-align: center;
       max-width: 720px;
       margin: 0 auto;
+      align-items: center;
     }
-    .contact-card .hero-eyebrow { justify-content: center; }
-    .contact-card .hero-eyebrow::after {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--blue);
-      opacity: 0.6;
-    }
+    .contact-card .eyebrow { justify-content: center; }
+    .contact-card .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.5; }
     .contact-card h2 {
       font-family: "Source Serif 4", serif;
       font-weight: 500;
@@ -462,356 +699,710 @@
       line-height: 1.15;
       margin-bottom: 14px;
     }
-    .contact-card p {
-      color: var(--body);
-      max-width: 44ch;
-      margin: 0 auto 30px;
+    .contact-card p { max-width: 44ch; margin: 0 auto 30px; }
+    .contact-card .contact-email {
+      font-family: "Source Serif 4", serif;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin: -12px auto 24px;
+      word-break: break-all;
     }
-    .contact-buttons {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .contact-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
 
-    /* Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    /* ---------- Reveal on scroll ---------- */
+    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .js .reveal.in { opacity: 1; transform: none; }
 
-    /* Footer */
+    /* ---------- Footer ---------- */
     footer {
       padding: 40px 28px 60px;
       max-width: var(--max);
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       font-size: 0.78rem;
       color: var(--blue-deep);
       font-weight: 500;
       border-top: 1px solid rgba(255, 255, 255, 0.4);
     }
+    footer a { color: var(--blue-deep); text-decoration: none; }
+    footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Lightbox */
+    /* ---------- Full-screen viewer ---------- */
     #lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(15, 28, 45, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: #05090f;
       z-index: 200;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.4s var(--ease);
-      padding: 24px;
+      transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s;
+      padding: 28px 84px;
     }
-    #lightbox.active { opacity: 1; pointer-events: auto; }
+    #lightbox.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.35s var(--ease), visibility 0s;
+    }
+    .lb-figure { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 100%; }
     #lightbox img {
-      max-width: 95%;
-      max-height: 88vh;
-      border-radius: 12px;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.5);
-      transform: scale(0.92);
-      transition: transform 0.5s var(--ease);
-      border: 3px solid rgba(255,255,255,0.1);
+      max-width: 100%;
+      max-height: calc(100vh - 120px);
+      border-radius: 6px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+      transform: scale(0.97);
+      transition: transform 0.45s var(--ease);
+      background: #fff;
     }
+    #lightbox.photo-mode img { background: transparent; }
     #lightbox.active img { transform: scale(1); }
-    .lightbox-close {
+    #lightbox figcaption {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      color: rgba(255, 255, 255, 0.75);
+      text-align: center;
+    }
+    .lb-title { font-family: "Source Serif 4", serif; font-size: 1.15rem; color: #fff; }
+    .lb-note { font-size: 0.8rem; }
+    .lb-count { font-size: 0.72rem; letter-spacing: 1.5px; opacity: 0.6; }
+    .lb-btn {
       position: absolute;
-      top: 24px; right: 24px;
       color: #fff;
       font-size: 1.5rem;
+      line-height: 1;
       cursor: pointer;
-      width: 42px; height: 42px;
+      width: 46px; height: 46px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      transition: all 0.3s var(--ease);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.3s var(--ease), transform 0.3s var(--ease);
       user-select: none;
     }
-    .lightbox-close:hover {
-      background: rgba(255,255,255,0.18);
-      transform: rotate(90deg);
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-close:hover { transform: rotate(90deg); }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+    #lightbox.single .lb-prev, #lightbox.single .lb-next, #lightbox.single .lb-count { display: none; }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 900px) {
+      :root { --row-h: 260px; }
+      .feature { grid-template-columns: 1fr; gap: 36px; }
+      .feature-photo { max-width: 420px; }
     }
 
-    /* Mobile */
+    /* ---------- Phone ---------- */
     @media (max-width: 800px) {
-      .container { padding: 56px 22px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; margin-bottom: 70px; }
+      .wrap { padding: 0 22px; }
+      .hero-band { padding: 52px 0 64px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; }
       .portrait { max-width: 180px; }
       h1 { font-size: 2rem; letter-spacing: -1px; }
-      .hero-meta { gap: 22px; }
-
+      .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+      .band { padding: 64px 0; }
+      .band-dark { padding: 72px 0 76px; }
       .grid-2 { grid-template-columns: 1fr; }
-      .photo-feature { grid-template-columns: 1fr; gap: 24px; }
-      .featured-photo { max-width: 240px; }
-
-      .contact-card { padding: 40px 28px; }
-      .nav-links { gap: 16px; font-size: 0.78rem; }
-
+      .contact-card { padding: 40px 24px; }
       footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { padding: 0 18px; }
+      .menu-btn { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 14px;
+        right: 14px;
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px;
+        background: #f3f7fc;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        box-shadow: 0 30px 60px -20px rgba(26, 61, 99, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+      }
+      .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s;
+      }
+      .nav-links a { padding: 12px 14px; font-size: 0.95rem; color: var(--ink); border-radius: 10px; }
+      .nav-links a::after { display: none; }
+      .nav-links a.active { background: rgba(44, 93, 143, 0.1); color: var(--blue); }
+      header.over-dark .nav-links a { color: var(--ink); }
+      header.over-dark .nav-links a.active, header.over-dark .nav-links a:hover { color: var(--blue); }
+
+      /* one photo per row, full width, never cropped */
+      .wrap.gallery-wrap { padding: 0 14px; }
+      .gallery { gap: 28px; }
+      .g-item { flex-basis: 100%; }
+      .g-photo { border-radius: 6px; }
+      .g-item figcaption { padding: 0 4px; }
+      .photo-meta { grid-template-columns: 1fr; gap: 12px; }
+
+      #lightbox { padding: 64px 8px 92px; }
+      #lightbox img { max-height: calc(100vh - 190px); }
+      .lb-prev, .lb-next { top: auto; bottom: 22px; transform: none; }
+      .lb-prev { left: calc(50% - 58px); }
+      .lb-next { right: calc(50% - 58px); }
+      .lb-close { top: 12px; right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header>
     <div class="nav">
-      <div class="nav-name">Sriyan Kandalai</div>
-      <nav class="nav-links">
-        <a href="#seeking">Seeking</a>
+      <a class="nav-name" href="#top">Sriyan Kandalai</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
+        <span class="menu-icon" aria-hidden="true"><span></span></span>
+        <span class="menu-text">Menu</span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Sections">
+        <a href="#photography">Photography</a>
         <a href="#certifications">Certifications</a>
         <a href="#achievements">Achievements</a>
-        <a href="#photography">Photography</a>
+        <a href="#seeking">Seeking</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <div class="container">
+  <main id="main">
 
     <!-- HERO -->
-    <section class="hero">
-      <div class="portrait reveal">
-        <img src="Screenshot 2026-02-22 131302.png" alt="Sriyan Kandalai" class="zoomable">
+    <section class="hero-band" id="top">
+      <div class="wrap hero">
+        <button type="button" class="portrait reveal" data-zoom-src="photos/portrait.jpg" data-zoom-title="Sriyan Kandalai" aria-label="Enlarge portrait">
+          <img src="photos/portrait.jpg" alt="Portrait of Sriyan Kandalai">
+        </button>
+        <div class="reveal">
+          <div class="eyebrow">Portfolio · 2026</div>
+          <h1>Sriyan Kandalai</h1>
+          <p class="hero-tagline">
+            A curious neuroscience enthusiast and a learning photographer focused on
+            curiosity, creativity, and building real-world experience. Currently looking
+            to diversify my profile.
+          </p>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <div class="label">Year</div>
+              <div class="value">Sophomore</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="label">Based in</div>
+              <div class="value">McKinney, Texas</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="label">Focus</div>
+              <div class="value">Neuroscience · Photography</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="label">Status</div>
+              <div class="value"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="#photography" class="btn">View my photography ↓</a>
+            <a href="#contact" class="btn secondary">Get in touch</a>
+          </div>
+        </div>
       </div>
-      <div class="reveal">
-        <div class="hero-eyebrow">Portfolio · 2026</div>
-        <h1>Sriyan Kandalai</h1>
-        <p class="hero-tagline">
-          A curious neuroscience enthusiast and a learning photographer focused on
-          curiosity, creativity, and building real-world experience. Currently looking
-          to diversify my profile.
-        </p>
-        <div class="hero-meta">
-          <div class="hero-meta-item">
-            <div class="label">Year</div>
-            <div class="value">Sophomore</div>
+    </section>
+
+    <!-- PHOTOGRAPHY -->
+    <section class="band band-dark" id="photography">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-num">01</span>
+          <h2>Photography</h2>
+          <div class="section-line"></div>
+        </div>
+        <p class="section-hint reveal">Tap or click any photo to see it full screen.</p>
+
+        <div class="feature">
+          <button type="button" class="feature-photo reveal" data-open-photo="0" aria-label="Open photo: Eclosion">
+            <img id="featureImg" src="photos/eclosion.jpg" alt="Eclosion — a silhouetted figure walking down a glowing amber hallway">
+          </button>
+          <div class="reveal">
+            <div class="feature-kicker">Featured photograph</div>
+            <h3 class="feature-title">Eclosion</h3>
+            <div class="award-pill">🏅 2026 Scholastic Art &amp; Writing Awards — Honorable Mention</div>
+            <p class="photo-statement">
+              Capturing moments through a lens that explores the intersection of
+              art and observation.
+            </p>
+            <div class="photo-meta">
+              <div>
+                <div class="small">Medium</div>
+                <div class="big">Digital photography</div>
+              </div>
+              <div>
+                <div class="small">Themes</div>
+                <div class="big">Light · Observation · Stillness</div>
+              </div>
+            </div>
+            <a href="https://instagram.com/sriyankandalai" target="_blank" rel="noopener" class="btn on-dark">View on Instagram ↗</a>
           </div>
-          <div class="hero-meta-item">
-            <div class="label">Based in</div>
-            <div class="value">McKinney, Texas</div>
+        </div>
+      </div>
+
+      <div class="wrap gallery-wrap">
+        <div class="gallery-head reveal">
+          <h3>Gallery</h3>
+          <span id="galleryCount"></span>
+        </div>
+        <div class="gallery" id="gallery"></div>
+        <div class="gallery-foot reveal">
+          <a href="https://instagram.com/sriyankandalai" target="_blank" rel="noopener" class="btn on-dark">See more on Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="band" id="certifications">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-num">02</span>
+          <h2>Certifications &amp; Awards</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="cert-grid" id="certGrid"></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="band" id="achievements">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-num">03</span>
+          <h2>Achievements</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="grid-2">
+          <div class="glass-card reveal">
+            <div class="card-head">
+              <h3>Prajna National Competition · LMiG 3</h3>
+              <span class="label">Finalist</span>
+            </div>
+            <p>Selected as a national finalist after multiple rounds of interviews with participants from across the country.</p>
           </div>
-          <div class="hero-meta-item">
-            <div class="label">Focus</div>
-            <div class="value">Neuroscience · Photography</div>
-          </div>
-          <div class="hero-meta-item">
-            <div class="label">Status</div>
-            <div class="value">Open to opportunities</div>
+          <div class="glass-card reveal">
+            <div class="card-head">
+              <h3>Scholastic Art &amp; Writing — "Eclosion"</h3>
+              <span class="label">2026 · Hon. Mention</span>
+            </div>
+            <p>Honorable Mention in Photography at the 2026 Scholastic Art &amp; Writing Awards (Region-at-Large South) for the photograph "Eclosion," selected from thousands of submissions.</p>
+            <div class="card-actions">
+              <button type="button" class="text-link" data-open-photo="0">See the photo →</button>
+              <button type="button" class="text-link" data-open-cert="0">View certificate →</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SEEKING -->
-    <section class="content-section" id="seeking">
-      <div class="section-head reveal">
-        <span class="section-num">01</span>
-        <h2>Currently Seeking</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="grid-2">
-        <div class="glass-card reveal">
-          <div class="card-head">
-            <h3>Photography mentorship or internship</h3>
-            <span class="label">Open</span>
-          </div>
-          <p>Seeking guidance to develop fundamentals in photography and visual storytelling.</p>
+    <section class="band" id="seeking">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-num">04</span>
+          <h2>Currently Seeking</h2>
+          <div class="section-line"></div>
         </div>
-        <div class="glass-card reveal">
-          <div class="card-head">
-            <h3>Research in a medical setting</h3>
-            <span class="label">Open</span>
-          </div>
-          <p>Interested in opportunities that combine clinical exposure with research work.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section class="content-section" id="certifications">
-      <div class="section-head reveal">
-        <span class="section-num">02</span>
-        <h2>Certifications</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom: 8px;">
-        <div class="glass-card reveal">
-          <div class="card-head">
-            <h3>Microsoft Word Expert — Office 2019</h3>
-            <span class="label">Mar 2026</span>
-          </div>
-          <p>Microsoft Office Specialist certification.</p>
-        </div>
-        <div class="glass-card reveal">
-          <div class="card-head">
-            <h3>Stop the Bleed</h3>
-            <span class="label">ACS</span>
-          </div>
-          <p>American College of Surgeons training in bleeding control during emergencies — pressure application, wound packing, and tourniquet use.</p>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <div class="cert-actions">
-          <a class="btn" href="word-expert-score-report.pdf" target="_blank" rel="noopener">View Certificate</a>
-          <a class="btn secondary" href="word-expert-score-report.pdf" download="Sriyan-Kandalai-Word-Expert-Certificate.pdf">Download PDF</a>
-        </div>
-        <iframe
-          class="pdf-frame"
-          src="word-expert-score-report.pdf#view=FitH&toolbar=0"
-          title="Microsoft Word Expert Certificate">
-          <p style="padding:20px;">
-            Your browser can't display PDFs inline.
-            <a href="word-expert-score-report.pdf" target="_blank" rel="noopener">Open the certificate</a>.
-          </p>
-        </iframe>
-      </div>
-    </section>
-
-    <!-- ACHIEVEMENTS -->
-    <section class="content-section" id="achievements">
-      <div class="section-head reveal">
-        <span class="section-num">03</span>
-        <h2>Achievements</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="grid-2">
-        <div class="glass-card reveal">
-          <div class="card-head">
-            <h3>Prajna National Competition · LMiG 3</h3>
-            <span class="label">Finalist</span>
-          </div>
-          <p>Selected as a national finalist after multiple rounds of interviews with participants from across the country.</p>
-        </div>
-        <div class="glass-card reveal">
-          <div class="card-head">
-            <h3>Scholastic Art &amp; Writing — "Eclosion"</h3>
-            <span class="label">Hon. Mention</span>
-          </div>
-          <p>Received Honorable Mention for the photograph "Eclosion," selected from thousands of submissions.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PHOTOGRAPHY -->
-    <section class="content-section" id="photography">
-      <div class="section-head reveal">
-        <span class="section-num">04</span>
-        <h2>Photography</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="photo-feature">
-        <div class="featured-photo reveal">
-          <img src="Screenshot 2026-02-22 110939.png" alt="Featured photograph" class="zoomable">
-        </div>
-        <div class="reveal">
-          <p class="photo-statement">
-            Capturing moments through a lens that explores the intersection of
-            art and observation.
-          </p>
-          <div class="photo-meta">
-            <div>
-              <div class="small">Medium</div>
-              <div class="big">Digital photography</div>
+        <div class="grid-2">
+          <div class="glass-card reveal">
+            <div class="card-head">
+              <h3>Photography mentorship or internship</h3>
+              <span class="label">Open</span>
             </div>
-            <div>
-              <div class="small">Themes</div>
-              <div class="big">Light · Observation · Stillness</div>
-            </div>
+            <p>Seeking guidance to develop fundamentals in photography and visual storytelling.</p>
           </div>
-          <a href="https://instagram.com/sriyankandalai" target="_blank" rel="noopener" class="btn secondary">View on Instagram</a>
+          <div class="glass-card reveal">
+            <div class="card-head">
+              <h3>Research in a medical setting</h3>
+              <span class="label">Open</span>
+            </div>
+            <p>Interested in opportunities that combine clinical exposure with research work.</p>
+          </div>
         </div>
       </div>
-
-      <div class="photo-grid reveal" id="galleryGrid"></div>
     </section>
 
     <!-- CONTACT -->
-    <section class="content-section" id="contact">
-      <div class="glass-card contact-card reveal">
-        <div class="hero-eyebrow">Get in touch</div>
-        <h2>Let's make something together.</h2>
-        <p>Open to mentorship, internships, research opportunities, and creative collaboration.</p>
-        <div class="contact-buttons">
-          <a href="mailto:sriyankandalai@gmail.com" class="btn">Send Email</a>
-          <a href="https://instagram.com/sriyankandalai" target="_blank" rel="noopener" class="btn secondary">Instagram</a>
+    <section class="band" id="contact">
+      <div class="wrap">
+        <div class="glass-card contact-card reveal">
+          <div class="eyebrow">Get in touch</div>
+          <h2>Let's make something together.</h2>
+          <p>Open to mentorship, internships, research opportunities, and creative collaboration.</p>
+          <p class="contact-email">sriyankandalai@gmail.com</p>
+          <div class="contact-buttons">
+            <a href="mailto:sriyankandalai@gmail.com" class="btn">Send Email</a>
+            <button type="button" class="btn secondary" id="copyEmail" data-email="sriyankandalai@gmail.com">Copy email</button>
+            <a href="https://instagram.com/sriyankandalai" target="_blank" rel="noopener" class="btn secondary">Instagram ↗</a>
+          </div>
+          <span class="sr-only" id="copyStatus" aria-live="polite"></span>
         </div>
       </div>
     </section>
 
-  </div>
+  </main>
 
   <footer>
     <div>© <span id="year">2026</span> Sriyan Kandalai</div>
-    <div>McKinney, Texas</div>
+    <div>McKinney, Texas · <a href="#top">Back to top ↑</a></div>
   </footer>
 
-  <!-- Lightbox -->
-  <div id="lightbox" aria-hidden="true">
-    <div class="lightbox-close" aria-label="Close">×</div>
-    <img src="" alt="Enlarged view">
+  <!-- Full-screen viewer -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <button type="button" class="lb-btn lb-close" aria-label="Close">×</button>
+    <button type="button" class="lb-btn lb-prev" aria-label="Previous">‹</button>
+    <figure class="lb-figure">
+      <img src="" alt="">
+      <figcaption>
+        <span class="lb-title"></span>
+        <span class="lb-note"></span>
+        <span class="lb-count"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" aria-label="Next">›</button>
   </div>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Gallery
+    /* =========================================================
+       EDIT YOUR PHOTOS HERE
+       - "src" is the file name (put the file in the same folder as this page)
+       - "ratio" is width ÷ height (optional — it's measured automatically if left out)
+       ========================================================= */
+    const featured = {
+      src: "photos/eclosion.jpg",
+      title: "Eclosion",
+      note: "Honorable Mention — 2026 Scholastic Art & Writing Awards",
+      alt: "Eclosion — a silhouetted figure walking down a glowing amber hallway"
+    };
     const galleryItems = [
-      "sunlightfarm.png", "swirl.png", "smile.png",
-      "against_the_gradient.png", "among_the_stars.png", "puzzled.png"
+      { src: "photos/the-pawn.jpg",             title: "The Pawn",               ratio: 1.499 },
+      { src: "photos/strings.jpg",              title: "Strings",                ratio: 0.666 },
+      { src: "photos/hot-air-balloon.jpg",      title: "Hot Air Balloon",        ratio: 1.358 },
+      { src: "photos/sunlight-farm.jpg",        title: "Sunlight Farm",          ratio: 1.500 },
+      { src: "photos/eclosion-violet.jpg",      title: "Eclosion (Violet Edit)", ratio: 0.666 },
+      { src: "photos/among-the-stars.jpg",      title: "Among the Stars",        ratio: 1.026 },
+      { src: "photos/moon.jpg",                 title: "Moon",                   ratio: 1.480 },
+      { src: "photos/crescent.jpg",             title: "Crescent",               ratio: 0.750 },
+      { src: "photos/treeline.jpg",             title: "Treeline",               ratio: 1.334 },
+      { src: "photos/treeline-film.jpg",        title: "Treeline (Film)",        ratio: 1.472 },
+      { src: "photos/traditions.jpg",           title: "Traditions",             ratio: 0.672 },
+      { src: "photos/traditions-ii.jpg",        title: "Traditions II",          ratio: 1.513 },
+      { src: "photos/swirl.jpg",                title: "Swirl",                  ratio: 1.293 },
+      { src: "photos/smile.jpg",                title: "Smile",                  ratio: 1.504 },
+      { src: "photos/against-the-gradient.jpg", title: "Against the Gradient",   ratio: 1.526 },
+      { src: "photos/puzzled.jpg",              title: "Puzzled",                ratio: 1.491 }
     ];
-    document.getElementById("galleryGrid").innerHTML = galleryItems.map(src => `
-      <div class="photo"><img src="${src}" alt="Photograph" class="zoomable"></div>
-    `).join("");
 
-    // Reveal on scroll
-    const obs = new IntersectionObserver((entries) => {
+    /* =========================================================
+       EDIT YOUR CERTIFICATES & AWARDS HERE
+       - "image": a picture of the certificate (optional)
+       - "pdf": a PDF copy people can download (optional)
+       - "links": extra buttons, e.g. an award letter (optional)
+       ========================================================= */
+    const certs = [
+      {
+        title: "Scholastic Art & Writing Awards — Honorable Mention",
+        issuer: "Alliance for Young Artists & Writers · Region-at-Large South",
+        date: "Feb 2026",
+        image: "certificates/scholastic-honorable-mention.jpg",
+        pdf: "certificates/scholastic-honorable-mention.pdf",
+        pdfName: "Sriyan-Kandalai-Scholastic-Honorable-Mention.pdf",
+        links: [{ label: "Award letter ↗", href: "certificates/scholastic-award-letter.pdf" }],
+        text: "Honorable Mention in Photography for “Eclosion,” chosen by a panel of creative professionals for originality, skill, and personal voice."
+      },
+      {
+        title: "Microsoft Office Specialist: Word Expert (Office 2019)",
+        issuer: "Microsoft · Certiport",
+        date: "Mar 2026",
+        image: "certificates/word-expert-certificate.jpg",
+        pdf: "certificates/word-expert-certificate.pdf",
+        pdfName: "Sriyan-Kandalai-Word-Expert-Certificate.pdf",
+        text: "Expert-level certification in Microsoft Word."
+      },
+      {
+        title: "Stop the Bleed",
+        issuer: "American College of Surgeons",
+        mark: "ACS",
+        date: "",
+        image: "",
+        text: "Training in bleeding control during emergencies — pressure application, wound packing, and tourniquet use."
+      }
+    ];
+
+    /* ---------------- Gallery ---------------- */
+    const esc = (s) => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const photoSet = [featured, ...galleryItems];
+    const gallery = document.getElementById("gallery");
+    gallery.innerHTML = galleryItems.map((p, i) => `
+      <figure class="g-item reveal" ${p.ratio ? `style="--r:${p.ratio}"` : ""}>
+        <button type="button" class="g-photo" data-open-photo="${i + 1}" aria-label="Open photo: ${esc(p.title)}">
+          <img src="${esc(p.src)}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span>${esc(p.title)}</span><span class="num">${String(i + 1).padStart(2, "0")}</span></figcaption>
+      </figure>
+    `).join("");
+    document.getElementById("galleryCount").textContent = `${galleryItems.length} photographs`;
+
+    // Lay the photos out in even rows that fill the width, without cropping any photo
+    const ratioOf = (fig) => parseFloat(fig.style.getPropertyValue("--r")) || 1.5;
+    function layoutGallery() {
+      const figs = [...gallery.querySelectorAll(".g-item")];
+      if (window.matchMedia("(max-width: 720px)").matches) {
+        gallery.classList.remove("justified");
+        figs.forEach(f => f.style.width = "");
+        return;
+      }
+      gallery.classList.add("justified");
+      const W = gallery.clientWidth;
+      const gap = parseFloat(getComputedStyle(gallery).columnGap) || 18;
+      const target = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--row-h")) || 330;
+      const heightFor = (row, sum) => (W - gap * (row.length - 1)) / sum;
+      const place = (row, h) => row.forEach(f => f.style.width = Math.floor(ratioOf(f) * h) + "px");
+      let row = [], sum = 0;
+      figs.forEach(f => {
+        const r = ratioOf(f);
+        const hWith = heightFor([...row, f], sum + r);
+        if (row.length && hWith < target) {
+          const hWithout = heightFor(row, sum);
+          if (Math.abs(hWithout / target - 1) < Math.abs(hWith / target - 1)) {
+            place(row, hWithout);         // row is closer to the target without this photo
+            row = [f]; sum = r;
+            return;
+          }
+          place([...row, f], hWith);      // row is closer to the target with it
+          row = []; sum = 0;
+          return;
+        }
+        row.push(f); sum += r;
+      });
+      if (row.length) {
+        const h = heightFor(row, sum);
+        place(row, Math.min(h, target * 1.2)); // don't blow up a short last row
+      }
+    }
+
+    // Measure any photo that has no ratio written in, so it's never cropped
+    gallery.querySelectorAll(".g-item").forEach((fig, i) => {
+      if (galleryItems[i].ratio) return;
+      const img = fig.querySelector("img");
+      const setRatio = () => {
+        if (!img.naturalWidth) return;
+        fig.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+        layoutGallery();
+      };
+      img.complete ? setRatio() : img.addEventListener("load", setRatio);
+      img.loading = "eager";
+    });
+    layoutGallery();
+    let lastGalleryW = gallery.clientWidth;
+    new ResizeObserver(() => {
+      if (gallery.clientWidth !== lastGalleryW) { lastGalleryW = gallery.clientWidth; layoutGallery(); }
+    }).observe(gallery);
+
+    /* ---------------- Certificates ---------------- */
+    const certImages = certs.filter(c => c.image).map(c => ({ src: c.image, title: c.title, note: c.issuer, alt: "Certificate: " + c.title, doc: true }));
+    document.getElementById("certGrid").innerHTML = certs.map(c => {
+      const imgIndex = certImages.findIndex(x => x.src === c.image);
+      const visual = c.image
+        ? `<button type="button" class="cert-thumb" data-open-cert="${imgIndex}" aria-label="View certificate: ${esc(c.title)}">
+             <img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}" loading="lazy" decoding="async">
+             <span class="zoom-hint">View full size</span>
+           </button>`
+        : `<div class="cert-placeholder" aria-hidden="true"><span class="mark">${esc(c.mark || "★")}</span><span class="org">${esc(c.issuer)}</span></div>`;
+      const actions = [
+        c.image ? `<button type="button" class="btn small" data-open-cert="${imgIndex}">View certificate</button>` : "",
+        c.pdf ? `<a class="btn small secondary" href="${esc(c.pdf)}" download="${esc(c.pdfName || "")}">Download PDF</a>` : "",
+        ...(c.links || []).map(l => `<a class="btn small secondary" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+      ].join("");
+      return `
+        <article class="glass-card cert-card reveal">
+          ${visual}
+          <div class="cert-body">
+            <div class="card-head">
+              <h3>${esc(c.title)}</h3>
+              ${c.date ? `<span class="label">${esc(c.date)}</span>` : ""}
+            </div>
+            <div class="cert-issuer">${esc(c.issuer)}</div>
+            <p>${esc(c.text)}</p>
+            ${actions ? `<div class="card-actions">${actions}</div>` : ""}
+          </div>
+        </article>`;
+    }).join("");
+
+    /* ---------------- Mobile menu ---------------- */
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    function setMenu(open) {
+      navLinks.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.querySelector(".menu-text").textContent = open ? "Close" : "Menu";
+    }
+    menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+    navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", (e) => {
+      if (navLinks.classList.contains("open") && !e.target.closest(".nav")) setMenu(false);
+    });
+
+    /* ---------------- Highlight current section in the menu ---------------- */
+    const links = [...navLinks.querySelectorAll("a")];
+    const sectionObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          obs.unobserve(entry.target);
+          links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
         }
       });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("main section[id]").forEach(s => sectionObs.observe(s));
 
-    // Lightbox
+    /* ---------------- Dark header over the photography section ---------------- */
+    const header = document.querySelector("header");
+    const darkBand = document.getElementById("photography");
+    let headerTick = false;
+    function updateHeader() {
+      const r = darkBand.getBoundingClientRect();
+      const mid = header.offsetHeight / 2;
+      header.classList.toggle("over-dark", r.top <= mid && r.bottom >= mid);
+      headerTick = false;
+    }
+    window.addEventListener("scroll", () => { if (!headerTick) { headerTick = true; requestAnimationFrame(updateHeader); } }, { passive: true });
+    window.addEventListener("resize", updateHeader);
+    updateHeader();
+
+    /* ---------------- Reveal on scroll ---------------- */
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); revealObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+    /* ---------------- Full-screen viewer ---------------- */
     const lightbox = document.getElementById("lightbox");
-    const lightboxImg = lightbox.querySelector("img");
-    const lightboxClose = lightbox.querySelector(".lightbox-close");
+    const lbImg = lightbox.querySelector("img");
+    const lbTitle = lightbox.querySelector(".lb-title");
+    const lbNote = lightbox.querySelector(".lb-note");
+    const lbCount = lightbox.querySelector(".lb-count");
+    const lbClose = lightbox.querySelector(".lb-close");
+    let lbSet = [], lbIndex = 0, lastFocus = null;
 
-    function openLightbox(src) {
-      lightboxImg.src = src;
+    function showItem(i) {
+      lbIndex = (i + lbSet.length) % lbSet.length;
+      const p = lbSet[lbIndex];
+      lbImg.src = p.src;
+      lbImg.alt = p.alt || p.title || "";
+      lbTitle.textContent = p.title || "";
+      lbNote.textContent = p.note || "";
+      lbCount.textContent = `${lbIndex + 1} / ${lbSet.length}`;
+      lightbox.classList.toggle("photo-mode", !p.doc);
+      // preload the next one so it opens instantly
+      if (lbSet.length > 1) { const n = new Image(); n.src = lbSet[(lbIndex + 1) % lbSet.length].src; }
+    }
+    function openLightbox(set, i) {
+      lastFocus = document.activeElement;
+      lbSet = set;
+      lightbox.classList.toggle("single", set.length < 2);
+      showItem(i);
       lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      lbClose.focus({ preventScroll: true });
     }
     function closeLightbox() {
       lightbox.classList.remove("active");
-      setTimeout(() => { lightboxImg.src = ""; }, 400);
+      lightbox.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
     }
+
     document.addEventListener("click", (e) => {
-      if (e.target.classList && e.target.classList.contains("zoomable")) openLightbox(e.target.src);
+      const photo = e.target.closest("[data-open-photo]");
+      if (photo) return openLightbox(photoSet, Number(photo.dataset.openPhoto));
+      const cert = e.target.closest("[data-open-cert]");
+      if (cert) return openLightbox(certImages, Number(cert.dataset.openCert));
+      const zoom = e.target.closest("[data-zoom-src]");
+      if (zoom) openLightbox([{ src: zoom.dataset.zoomSrc, title: zoom.dataset.zoomTitle || "" }], 0);
     });
+    lightbox.querySelector(".lb-prev").addEventListener("click", () => showItem(lbIndex - 1));
+    lightbox.querySelector(".lb-next").addEventListener("click", () => showItem(lbIndex + 1));
+    lbClose.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
+      if (e.target === lightbox || e.target.classList.contains("lb-figure")) closeLightbox();
     });
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("active")) closeLightbox();
+      if (e.key === "Escape" && navLinks.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+      if (!lightbox.classList.contains("active")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowRight" && lbSet.length > 1) showItem(lbIndex + 1);
+      else if (e.key === "ArrowLeft" && lbSet.length > 1) showItem(lbIndex - 1);
+      else if (e.key === "Tab") {
+        const btns = [...lightbox.querySelectorAll("button")].filter(b => b.offsetParent !== null);
+        const first = btns[0], last = btns[btns.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    let touchX = null;
+    lightbox.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      if (touchX === null || lbSet.length < 2) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showItem(lbIndex + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+
+    /* ---------------- Copy email ---------------- */
+    const copyBtn = document.getElementById("copyEmail");
+    const copyStatus = document.getElementById("copyStatus");
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email;
+      try { await navigator.clipboard.writeText(email); }
+      catch {
+        const t = document.createElement("textarea");
+        t.value = email; document.body.appendChild(t); t.select();
+        document.execCommand("copy"); t.remove();
+      }
+      copyBtn.textContent = "Copied ✓";
+      copyStatus.textContent = "Email address copied";
+      setTimeout(() => { copyBtn.textContent = "Copy email"; copyStatus.textContent = ""; }, 2000);
     });
   </script>
 </body>
